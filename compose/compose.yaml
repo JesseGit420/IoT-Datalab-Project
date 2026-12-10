@@ -14,3 +14,34 @@ services:
       - ./mosquitto/config:/mosquitto/config:ro
       - ./mosquitto/data:/mosquitto/data
     restart: unless-stopped
+<<<<<<< HEAD
+=======
+  nodered:
+    image: nodered/node-red:5.0
+    user: "1001:1001"
+    ports:
+      - "127.0.0.1:1880:1880"
+    volumes:
+      - ./nodered/data:/data
+    depends_on:
+      - mosquitto
+    restart: unless-stopped
+  influxdb:
+    image: influxdb:2.9
+    ports:
+      - "127.0.0.1:8086:8086"
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: admin
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUXDB_WACHTWOORD}
+      DOCKER_INFLUXDB_INIT_ORG: iot
+      DOCKER_INFLUXDB_INIT_BUCKET: energie
+    volumes:
+      - influxdb-data:/var/lib/influxdb2
+      - influxdb-config:/etc/influxdb2
+    restart: unless-stopped
+volumes:
+  nodered_data:
+  influxdb-data:
+  influxdb-config:
+>>>>>>> ef2f9ed (Added influxdb to compose.yaml)
