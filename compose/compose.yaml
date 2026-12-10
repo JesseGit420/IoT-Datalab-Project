@@ -14,3 +14,15 @@ services:
       - ./mosquitto/config:/mosquitto/config:ro
       - ./mosquitto/data:/mosquitto/data
     restart: unless-stopped
+  nodered:
+    image: nodered/node-red:5.0
+    user: "1001:1001"
+    ports:
+      - "127.0.0.1:1880:1880"
+    volumes:
+      - ./nodered/data:/data
+    depends_on:
+      - mosquitto
+    restart: unless-stopped
+volumes:
+  nodered_data:
