@@ -1,0 +1,5 @@
+user sensor
+topic write sensor/#
+user gpio
+topic read pi/led
+topic write pi/knop
