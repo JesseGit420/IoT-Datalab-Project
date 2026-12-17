@@ -1,34 +1,48 @@
-# De Pi: een led op GPIO17 via MQTT, en een knop op GPIO26
-import os
-from datetime import timedelta
-import gpiod
-from gpiod.line import Bias, Direction, Edge, Value
+
 import paho.mqtt.client as mqtt
+from gpiozero import LED
 
-LED, KNOP = 17, 26                  # GPIO-nummers, niet de pinnummers
-pinnen = gpiod.request_lines("/dev/gpiochip0", consumer="gpio", config={
-    LED: gpiod.LineSettings(direction=Direction.OUTPUT),
-    KNOP: gpiod.LineSettings(direction=Direction.INPUT, bias=Bias.PULL_UP,
-        edge_detection=Edge.FALLING, debounce_period=timedelta(milliseconds=50)),
-})
+# LED op GPIO 17
+led = LED(17)
 
-def na_verbinden(client, userdata, flags, reden, properties):
-    print("Verbinden met de broker:", reden)
-    client.subscribe("pi/led")
+# MQTT instellingen
+MQTT_BROKER = "10.150.242.108"
+MQTT_PORT = 1883
+MQTT_TOPIC = "sensor/humidity"
 
-def bij_bericht(client, userdata, bericht):
-    aan = bericht.payload == b"aan"
-    pinnen.set_value(LED, Value.ACTIVE if aan else Value.INACTIVE)
-    print("led", "aan" if aan else "uit")
+# MQTT verbinding
+def on_connect(client, userdata, flags, rc):
+    if rc == 0:
+        print("Verbonden met MQTT!")
+        client.subscribe(MQTT_TOPIC)
+    else:
+        print("MQTT verbinding mislukt:", rc)
 
-client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
-client.username_pw_set("gpio", os.environ["GPIO_WACHTWOORD"])
-client.on_connect = na_verbinden
-client.on_message = bij_bericht
-client.connect("mosquitto", 1883)   # de broker, op zijn servicenaam
-client.loop_start()
+# MQTT bericht ontvangen
+def on_message(client, userdata, msg):
+    try:
+        humidity = float(msg.payload.decode())
 
-while True:
-    for gebeurtenis in pinnen.read_edge_events():   # wacht op de knop
-        print("knop ingedrukt")
-        client.publish("pi/knop", "ingedrukt")
+        print("Luchtvochtigheid:", humidity, "%")
+
+        if humidity > 50:
+            led.on()
+            print("LED AAN")
+        else:
+            led.off()
+            print("LED UIT")
+
+    except ValueError:
+        print("Ongeldige MQTT waarde ontvangen!")
+
+# MQTT client
+client = mqtt.Client()
+client.on_connect = on_connect
+client.on_message = on_message
+
+# Verbinden met MQTT broker
+client.connect(MQTT_BROKER, MQTT_PORT, 60)
+
+# MQTT berichten ontvangen
+client.loop_forever()
+
