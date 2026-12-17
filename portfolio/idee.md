@@ -1,0 +1,1 @@
+Ik wil een automatische plant watering systeem maken. Een vochtmeter en temperatuurmeter meten de parameters en een servo gebruik ik als actuator.

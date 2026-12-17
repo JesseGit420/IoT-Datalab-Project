@@ -6,4 +6,9 @@ Nu wil ik ook vanop afstand op de Raspberry pi kunnen bereiken met ssh. Hiervoor
 
 10/12 iot datalab
 
-Nu heb ik docker geïnstaleerd en de compose.yml bestand aangemaakt.
+Nu heb ik wat bestanden in de correcte folder gestoken. Ik heb een full upgrade gedaan en de lector toegang gegeven zonder paswoord door zijn key in authorized_keys te stoppen. ook login met wachtwoorden uitgezet met sudo nano /etc/ssh/sshd_config.d/00-hardening.conf PasswordAuthentication no PermitRootLogin prohibit-password. Ook heb ik de timezonectl gechecked deze was al juist. Nu wil ik vanuit bash git commits doen. Dit duurde even omdat ik een personal acces token moest aanmaken voor git clone te doen. Maar na trail en error werkte het.
+Nu maak ik een webserver en mosquitto docker container aan terwijl ik de runbook.md aanvul. Ik voeg nu nodered toe aan de compose.yaml file. nu nog denken welke sensors ik wil gebruiken. ook voeg ik influxdb service toe om data op te slagen.
+
+17/12 iot datalab
+
+Eerst controleer ik of alles gecommit is en dat de git status mooi is. Dit was niet het geval dus ik moet git push doen. Ik krijg 403 permission error dus ik genereer een personal token met alle toegang :git personal token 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

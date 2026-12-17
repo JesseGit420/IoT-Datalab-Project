@@ -1,0 +1,1 @@
+This project is for the lecture "IoT-Datalab" and will run docker containers to get a sensor to send data over MQTT. NodeRed wil arrange the data and it will be accesible in grafana and influxdb.
