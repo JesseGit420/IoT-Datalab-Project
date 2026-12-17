@@ -1,5 +1,8 @@
 user sensor
+<<<<<<< HEAD
 topic write sensor/#
 user gpio
 topic read pi/led
 topic write pi/knop
+=======
+>>>>>>> 40d21de (Added mosquitto mapstructure and compose)
