@@ -1,5 +1,14 @@
 user sensor
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> b5f058e (compose changes)
 topic write sensor/#
 user gpio
 topic read pi/led
 topic write pi/knop
+<<<<<<< HEAD
+=======
+>>>>>>> 40d21de (Added mosquitto mapstructure and compose)
+=======
+>>>>>>> b5f058e (compose changes)
