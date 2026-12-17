@@ -38,6 +38,21 @@ services:
       - influxdb-data:/var/lib/influxdb2
       - influxdb-config:/etc/influxdb2
     restart: unless-stopped
+  gpio:
+    image: python:3.14-slim
+    command: >-
+      sh -c "pip install -q paho-mqtt==2.1.0 gpiod==2.6.0
+      && python -u /gpio/gpio.py"
+    init: true
+    devices:
+      - /dev/gpiochip0
+    environment:
+      GPIO_WACHTWOORD: ${GPIO_WACHTWOORD}
+    volumes:
+      - ./gpio:/gpio:ro
+    depends_on:
+      - mosquitto
+    restart: unless-stopped
 volumes:
   nodered_data:
   influxdb-data:
