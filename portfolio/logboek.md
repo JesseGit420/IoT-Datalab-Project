@@ -11,4 +11,8 @@ Nu maak ik een webserver en mosquitto docker container aan terwijl ik de runbook
 
 17/12 iot datalab
 
+<<<<<<< HEAD
 Eerst controleer ik of alles gecommit is en dat de git status mooi is. Dit was niet het geval dus ik moet git push doen. Ik krijg 403 permission error dus ik genereer een personal token met alle toegang :git personal token 
+=======
+Eerst controleer ik of alles gecommit is en dat de git status mooi is. Dit was niet het geval dus ik moet git push doen. Ik krijg 403 permission error dus ik genereer een personal token met alle toegang :git personal token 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
+>>>>>>> 8bebedb (commit for changes in runbook and readme)
