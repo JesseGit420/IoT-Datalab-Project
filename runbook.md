@@ -125,3 +125,36 @@ volumes:
 4. login op webbrowser http://localhost:8086/
 voor influx moet je een token genereren de mijne is:
 yYK8dCTFZtHBvIKPxh4DOW_AMCW5iT_1UG-Ljte9uYbX4XfjgeiEYwYQKDjLJUf4d7QPo36swj5TSW8loTJtsA==
+
+9) ESP32 zendt mqtt-bericht naar NodeRed 
+1. upload code naar ESP32 via seriële verbinding
+2. de code stuurt een mqtt-bericht op topic sensor/dht11
+
+10) NodeRed flow maken
+1. verbind een mqtt-in NODE en vul in het volgende:
+  server: 10.150.242.108:1883
+  topic: sensor/dht11
+  qos: 1
+  output: auto-detect
+2. Ik heb twee metingen temperatuur in °C en luchtvochtigheid in %
+  maak twee function blokken.
+  in de eerste voeg js toe:
+msg.topic = "temperature";
+msg.payload = msg.payload.temperature;
+
+return msg;
+
+  in de tweede voeg js toe:
+msg.topic = "humidity";
+msg.payload = msg.payload.humidity;
+
+return msg;
+
+verbind ze met een debug en kijk ofdat je de data ontvangt. Je zou twee debugs nodig hebben en je krijgt een resultaat zoals: 
+
+17-12-2026, 11:36:04node: debug 1
+temperature : msg.payload : number
+23
+17-12-2026, 11:36:04node: debug 2
+humidity : msg.payload : number
+43
